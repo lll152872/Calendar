@@ -42,3 +42,10 @@ fun Event.maybeAdjustRepeatLimitCount(original: Event, occurrenceTS: Long) {
 }
 
 fun Event.shouldStrikeThrough() = isTaskCompleted() || isAttendeeInviteDeclined() || isEventCanceled()
+
+// per-event marker in the description that routes this reminder through a full-screen alarm
+fun Event.isZotAlarm(): Boolean {
+    val text = description
+    return text.isNotEmpty() &&
+        (text.contains("[zot:alarm]", ignoreCase = true) || text.contains("[zot:a]", ignoreCase = true))
+}

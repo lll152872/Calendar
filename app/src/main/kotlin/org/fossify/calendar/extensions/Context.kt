@@ -580,7 +580,7 @@ fun Context.getNotification(
         .setAutoCancel(true)
         .setChannelId(channelId)
         .apply {
-            if (config.fullScreenReminders && !publicVersion) {
+            if (event.isZotAlarm() && !publicVersion) {
                 setFullScreenIntent(pendingIntent, true)
             }
             if (event.isTask() && !event.isTaskCompleted()) {
@@ -624,7 +624,7 @@ private fun getPendingIntent(context: Context, event: Event): PendingIntent {
     val intent = Intent(context, activityClass)
     intent.putExtra(EVENT_ID, event.id)
     intent.putExtra(EVENT_OCCURRENCE_TS, event.startTS)
-    if (context.config.fullScreenReminders) {
+    if (event.isZotAlarm()) {
         intent.putExtra(FULL_SCREEN_ALARM, true)
     }
     return PendingIntent.getActivity(
