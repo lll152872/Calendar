@@ -52,6 +52,7 @@ import org.fossify.calendar.helpers.LAST_EVENT_REMINDER_MINUTES_3
 import org.fossify.calendar.helpers.LAST_VIEW
 import org.fossify.calendar.helpers.LIST_WIDGET_VIEW_TO_OPEN
 import org.fossify.calendar.helpers.LOOP_REMINDERS
+import org.fossify.calendar.helpers.FULL_SCREEN_REMINDERS
 import org.fossify.calendar.helpers.MONTHLY_DAILY_VIEW
 import org.fossify.calendar.helpers.MONTHLY_VIEW
 import org.fossify.calendar.helpers.PULL_TO_REFRESH
@@ -203,6 +204,7 @@ class SettingsActivity : SimpleActivity() {
         setupReminderAudioStream()
         setupUseSameSnooze()
         setupLoopReminders()
+        setupFullScreenReminders()
         setupSnoozeTime()
         setupCaldavSync()
         setupManageSyncedCalendars()
@@ -706,6 +708,14 @@ class SettingsActivity : SimpleActivity() {
         settingsLoopRemindersHolder.setOnClickListener {
             settingsLoopReminders.toggle()
             config.loopReminders = settingsLoopReminders.isChecked
+        }
+    }
+
+    private fun setupFullScreenReminders() = binding.apply {
+        settingsFullScreenReminders.isChecked = config.fullScreenReminders
+        settingsFullScreenRemindersHolder.setOnClickListener {
+            settingsFullScreenReminders.toggle()
+            config.fullScreenReminders = settingsFullScreenReminders.isChecked
         }
     }
 

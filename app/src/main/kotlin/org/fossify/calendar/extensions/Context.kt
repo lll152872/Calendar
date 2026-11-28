@@ -47,6 +47,7 @@ import org.fossify.calendar.helpers.DELETE_FUTURE_OCCURRENCES
 import org.fossify.calendar.helpers.DELETE_SELECTED_OCCURRENCE
 import org.fossify.calendar.helpers.DUMMY_ALARM_REQUEST_CODE
 import org.fossify.calendar.helpers.EVENT_ID
+import org.fossify.calendar.helpers.FULL_SCREEN_ALARM
 import org.fossify.calendar.helpers.EVENT_OCCURRENCE_TS
 import org.fossify.calendar.helpers.EventsHelper
 import org.fossify.calendar.helpers.FLAG_TASK_COMPLETED
@@ -579,6 +580,9 @@ fun Context.getNotification(
         .setAutoCancel(true)
         .setChannelId(channelId)
         .apply {
+            if (config.fullScreenReminders && !publicVersion) {
+                setFullScreenIntent(pendingIntent, true)
+            }
             if (event.isTask() && !event.isTaskCompleted()) {
                 addAction(
                     R.drawable.ic_task_vector,
@@ -620,6 +624,9 @@ private fun getPendingIntent(context: Context, event: Event): PendingIntent {
     val intent = Intent(context, activityClass)
     intent.putExtra(EVENT_ID, event.id)
     intent.putExtra(EVENT_OCCURRENCE_TS, event.startTS)
+    if (context.config.fullScreenReminders) {
+        intent.putExtra(FULL_SCREEN_ALARM, true)
+    }
     return PendingIntent.getActivity(
         context,
         event.id!!.toInt(),

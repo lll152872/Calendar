@@ -194,6 +194,10 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getBoolean(LOOP_REMINDERS, false)
         set(loopReminders) = prefs.edit().putBoolean(LOOP_REMINDERS, loopReminders).apply()
 
+    var fullScreenReminders: Boolean
+        get() = prefs.getBoolean(FULL_SCREEN_REMINDERS, false)
+        set(fullScreenReminders) = prefs.edit().putBoolean(FULL_SCREEN_REMINDERS, fullScreenReminders).apply()
+
     var dimPastEvents: Boolean
         get() = prefs.getBoolean(DIM_PAST_EVENTS, true)
         set(dimPastEvents) = prefs.edit().putBoolean(DIM_PAST_EVENTS, dimPastEvents).apply()
